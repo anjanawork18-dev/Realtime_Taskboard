@@ -71,7 +71,7 @@ function BoardColumnComponent({
       </header>
 
       <div
-        className="relative min-h-[500px] flex-1 overflow-auto bg-board-raised/40 max-lg:max-h-[62vh] max-lg:min-h-[420px]"
+        className="relative min-h-[500px] flex-1 overflow-auto bg-board-raised/40 pt-2.5 max-lg:max-h-[62vh] max-lg:min-h-[420px]"
         ref={containerRef}
         onScroll={onScroll}
         style={{ scrollbarGutter: 'stable' }}

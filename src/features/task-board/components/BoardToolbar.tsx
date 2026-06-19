@@ -1,8 +1,7 @@
-import { Database, FilterX, Redo2, Search, Undo2 } from 'lucide-react';
+import { FilterX, Redo2, Search, Undo2 } from 'lucide-react';
 import { useTaskBoardContext } from '../context/TaskBoardContext';
-import { PERFORMANCE_TASK_COUNT, REVIEW_TASK_COUNT } from '../data/mockTasks';
 import { cn } from '../../../shared/lib/cn';
-import { fieldControl, fieldShell, iconButton, textButton } from '../../../shared/lib/uiClasses';
+import { fieldControl, fieldShell, iconButton } from '../../../shared/lib/uiClasses';
 import { PRIORITY_META } from '../state/taskLogic';
 
 export function BoardToolbar() {
@@ -74,22 +73,6 @@ export function BoardToolbar() {
             onClick={board.clearFilters}
           >
             <FilterX size={18} aria-hidden="true" />
-          </button>
-
-          <button
-            className={textButton}
-            type="button"
-            title={
-              board.isPerformanceDataset
-                ? 'Load the 30-task review dataset'
-                : 'Load the 1200-task performance dataset'
-            }
-            onClick={() =>
-              board.loadTaskDataset(board.isPerformanceDataset ? REVIEW_TASK_COUNT : PERFORMANCE_TASK_COUNT)
-            }
-          >
-            <Database size={16} aria-hidden="true" />
-            {board.isPerformanceDataset ? '30 tasks' : '1200 tasks'}
           </button>
 
           <div

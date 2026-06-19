@@ -29,7 +29,7 @@ function TaskCardComponent({ task, pending, remoteEditor, onEdit }: TaskCardProp
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col rounded-lg border border-l-4 border-board-border bg-board-panel p-3 shadow-[0_4px_14px_rgb(32_33_36/0.06)] transition hover:-translate-y-px hover:border-board-accent/30 hover:shadow-board dark:hover:shadow-board-dark',
+        'group relative flex h-full flex-col rounded-lg border border-l-4 border-board-border bg-board-panel p-3 shadow-[0_4px_14px_rgb(32_33_36/0.06)] transition hover:-translate-y-px hover:border-board-accent hover:ring-1 hover:ring-board-accent hover:shadow-board dark:hover:shadow-board-dark',
         priorityBorder,
         pending && 'cursor-wait border-dashed opacity-85',
         hasRemotePresence && 'border-board-warning/60',
