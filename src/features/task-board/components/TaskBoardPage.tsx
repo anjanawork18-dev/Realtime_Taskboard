@@ -1,7 +1,7 @@
-import { BoardHeader } from './BoardHeader';
-import { BoardOverlays } from './BoardOverlays';
-import { BoardToolbar } from './BoardToolbar';
-import { BoardView } from './BoardView';
+import { BoardHeader } from '@/features/task-board/components/board/BoardHeader';
+import { BoardToolbar } from '@/features/task-board/components/board/BoardToolbar';
+import { BoardView } from '@/features/task-board/components/board/BoardView';
+import { BoardOverlays } from '@/features/task-board/components/feedback/BoardOverlays';
 
 export function TaskBoardPage() {
   return (

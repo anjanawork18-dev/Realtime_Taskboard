@@ -38,9 +38,9 @@ npm run build
 
 ## Architecture
 
-- **State Management**: Custom hooks with React context for centralized board state
-- **Pure Logic**: Separated business logic in `taskLogic.ts` for testability
-- **Components**: Focused, memoized components for performance
+- **State Management**: Context-backed model hooks grouped by board controller, task editing, status sync, collaboration, history, and feedback
+- **Domain Logic**: Pure task rules grouped by task entity rules, board view rules, history, metadata, normalization, and collaboration
+- **Components**: Focused, memoized components grouped by board, task, and feedback UI
 - **Styling**: Tailwind CSS with custom theme tokens
 - **Virtualization**: Fixed-height row virtualization for large lists
 
@@ -49,15 +49,39 @@ npm run build
 ```
 src/
   features/task-board/
-    state/              Task logic, history, undo/redo
-    context/            Board state provider
-    components/         UI components
-    data/               Mock task data
-    hooks/              Virtualization hook
+    components/
+      board/            Header, toolbar, columns, and board viewport
+      feedback/         Toasts, overlays, and conflict modal
+      task/             Task card and task editor modal
+    context/            Board provider and consumer hook
+    data/
+      generated-tasks/  Dataset sizes, curated seeds, generated vocabulary, and factory
+      legacy-assignees/ One-time assignee migration helpers
+    domain/
+      board-view/       Filtering and status-column grouping rules
+      collaboration/    External task change simulation rules
+      history/          Undo/redo history state transforms
+      task-metadata/    Status and priority labels/sort order
+      task-normalization/
+                        Person and tag normalization helpers
+      tasks/            Task types, draft merging, create/update mutations
+    hooks/              UI-focused reusable hooks
+    model/
+      board-controller/ Main board state orchestration hook and latest snapshot ref
+      conflict-resolution/
+                        Conflict state type and resolution actions
+      dataset-loading/  Dataset swap/reset action
+      network-status/   Online/offline browser status hook
+      notifications/    Toast state, config, and types
+      remote-collaboration/
+                        Remote editor timers and external change scheduling
+      status-sync/      Optimistic status move syncing and rollback config
+      task-editing/     Modal mode, draft defaults, open/edit/save actions
+      task-history/     History entry creation, empty state, undo/redo shortcuts
+      timers/           Shared timer registry cleanup helpers
   shared/               Common utilities and theme
 ```
 
 ## Documentation
 
-- `TECHNICAL_DOCUMENTATION.md`: Technical implementation details
 - `docs/technical-decision.md`: Optimistic update design rationale

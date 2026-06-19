@@ -1,7 +1,6 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { PERFORMANCE_TASK_COUNT } from '../data/mockTasks';
-import { filterTasks, groupFilteredTasks, type Task, type TaskStatus } from '../state/taskLogic';
-import { useTaskBoard } from '../state/useTaskBoard';
+import { filterTasks, groupFilteredTasks, type Task, type TaskStatus } from '@/features/task-board/domain';
+import { useTaskBoard } from '@/features/task-board/model';
 
 type TaskBoardState = ReturnType<typeof useTaskBoard>;
 
@@ -10,7 +9,6 @@ interface TaskBoardContextValue extends TaskBoardState {
   assignees: string[];
   filteredTasks: Task[];
   groupedTasks: Record<TaskStatus, Task[]>;
-  isPerformanceDataset: boolean;
 }
 
 const TaskBoardContext = createContext<TaskBoardContextValue | null>(null);
@@ -43,7 +41,6 @@ export function TaskBoardProvider({ children }: { children: ReactNode }) {
       assignees,
       filteredTasks,
       groupedTasks,
-      isPerformanceDataset: board.taskDatasetSize >= PERFORMANCE_TASK_COUNT,
     }),
     [activeFilterCount, assignees, board, filteredTasks, groupedTasks],
   );
