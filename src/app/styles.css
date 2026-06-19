@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --color-bg: 244 246 248;
+    --color-panel: 255 255 255;
+    --color-raised: 248 251 250;
+    --color-text: 32 33 36;
+    --color-muted: 98 106 103;
+    --color-border: 216 223 220;
+    --color-accent: 15 118 110;
+    --color-accent-contrast: 255 255 255;
+    --color-accent-soft: 217 242 237;
+    --color-danger: 190 18 60;
+    --color-warning: 180 83 9;
+    --color-success: 15 118 110;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-bg: 21 23 22;
+    --color-panel: 32 35 33;
+    --color-raised: 37 41 38;
+    --color-text: 241 244 242;
+    --color-muted: 174 184 178;
+    --color-border: 58 64 60;
+    --color-accent: 45 212 191;
+    --color-accent-contrast: 6 34 30;
+    --color-accent-soft: 20 61 55;
+    --color-danger: 251 113 133;
+    --color-warning: 245 158 11;
+    --color-success: 45 212 191;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply m-0 bg-board-bg text-board-text antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed opacity-[0.55];
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline outline-4 outline-offset-2 outline-blue-500/25;
+  }
+
+  option {
+    @apply bg-board-panel text-board-text;
+  }
+}
